@@ -1,0 +1,115 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_APPLICATION">
+    <createSequence sequenceName="SQ_APPLICATION" minValue="1" maxValue="999999999999999999"
+      startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="SQ_JN_APPLICATION">
+    <createSequence sequenceName="SQ_JN_APPLICATION" minValue="1" maxValue="999999999999999999"
+      startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="APPLICATION">
+    <createTable tableName="APPLICATION">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_APPLICATION" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="JN_APPLICATION">
+    <createTable tableName="JN_APPLICATION">
+      <column name="JN_ID" type=" ">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_JN_APPLICATION" />
+      </column>
+      <column name="JN_OPERATION" type="VARCHAR(1)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="JN_TIMESTAMP" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="JN_USER" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_APPLICATION_01">
+    <createIndex indexName="UI_APPLICATION_01" tableName="APPLICATION" unique="true">
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="APPLICATION_insert">
+    <insert tableName="APPLICATION">
+      <column name="ID" valueSequenceNext="SQ_APPLICATION" />
+      <column name="CODE" value="DBDEF" />
+      <column name="DESCRIPTION" value="Database definition System" />
+    </insert>
+  </changeSet>
+
+  <changeSet author="CMS" id="JN_APPLICATION_insert">
+    <insert tableName="JN_APPLICATION">
+      <column name="JN_ID" valueSequenceNext="SQ_JN_APPLICATION" />
+      <column name="JN_OPERATION" value="I" />
+      <column name="ID" valueNumeric="1" />
+      <column name="CODE" value="DBDEF" />
+      <column name="DESCRIPTION" value="Database definition System" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

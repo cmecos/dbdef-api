@@ -1,0 +1,217 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="LANGUAGE_DATATYPE">
+    <createTable tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_LANGUAGE_DATATYPE" />
+      </column>
+      <column name="DATATYPE_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_LANGUAGE_DATATYPE" />
+      </column>
+      <column name="TYPE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_LANGUAGE_DATATYPE_01">
+    <addForeignKeyConstraint baseColumnNames="LANGUAGE_ID" baseTableName="LANGUAGE_DATATYPE"
+      constraintName="FK_LANGUAGE_DATATYPE_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="LANGUAGE" validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_LANGUAGE_DATATYPE_02">
+    <addForeignKeyConstraint baseColumnNames="DATATYPE_ID" baseTableName="LANGUAGE_DATATYPE"
+      constraintName="FK_LANGUAGE_DATATYPE_02" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="DATATYPE" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="IN_LANGUAGE_DATATYPE_01">
+    <createIndex indexName="IN_LANGUAGE_DATATYPE_01" tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_LANGUAGE_DATATYPE_02">
+    <createIndex indexName="IN_LANGUAGE_DATATYPE_02" tableName="LANGUAGE_DATATYPE">
+      <column name="DATATYPE_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="LANGUAGE_DATATYPE_insert">
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="TYPE" value="Long" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="TYPE" value="String" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="3" />
+      <column name="TYPE" value="String" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="4" />
+      <column name="TYPE" value="String" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="TYPE" value="Integer" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="6" />
+      <column name="TYPE" value="Double" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="7" />
+      <column name="TYPE" value="LocalDate" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="8" />
+      <column name="TYPE" value="LocalTime" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="9" />
+      <column name="TYPE" value="LocalDateTime" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="1" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="TYPE" value="Boolean" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="3" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="4" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="6" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="7" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="8" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="9" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="2" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="TYPE" value="BOOLEAN" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="3" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="4" />
+      <column name="TYPE" value="VARCHAR" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="6" />
+      <column name="TYPE" value="NUMBER" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="7" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="8" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="9" />
+      <column name="TYPE" value="DATETIME" />
+    </insert>
+    <insert tableName="LANGUAGE_DATATYPE">
+      <column name="LANGUAGE_ID" valueNumeric="3" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="TYPE" value="BOOLEAN" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

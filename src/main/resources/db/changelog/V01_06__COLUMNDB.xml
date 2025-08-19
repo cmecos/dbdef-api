@@ -1,0 +1,507 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_COLUMNDB">
+    <createSequence sequenceName="SQ_COLUMNDB" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="COLUMNDB">
+    <createTable tableName="COLUMNDB">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_COLUMNDB" />
+      </column>
+      <column name="APPLICATION_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DATATYPE_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="DATA_LENGTH" type="NUMBER(8, 0)">
+        <constraints nullable="true" />
+      </column>
+      <column name="DATA_PRECISION" type="NUMBER(2, 0)">
+        <constraints nullable="true" />
+      </column>
+      <column defaultValueComputed="FALSE" name="MANDATORY" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="INCREMENTAL" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column name="DEFAULT_VALUE" type="VARCHAR(256)">
+        <constraints nullable="true" />
+      </column>
+      <column name="VALID_VALUE" type="VARCHAR(256)">
+        <constraints nullable="true" />
+      </column>
+      <column name="POSITION" type="NUMBER(4, 0)">
+        <constraints nullable="true" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_COLUMNDB_01">
+    <addForeignKeyConstraint baseColumnNames="APPLICATION_ID" baseTableName="COLUMNDB"
+      constraintName="FK_COLUMNDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID" referencedTableName="APPLICATION"
+      validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_COLUMNDB_02">
+    <addForeignKeyConstraint baseColumnNames="DATATYPE_ID" baseTableName="COLUMNDB"
+      constraintName="FK_COLUMNDB_02" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="DATATYPE"
+      validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_COLUMNDB_01">
+    <createIndex indexName="UI_COLUMNDB_01" tableName="COLUMNDB" unique="true">
+      <column name="APPLICATION_ID" />
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_COLUMNDB_01">
+    <createIndex indexName="IN_COLUMNDB_01" tableName="COLUMNDB">
+      <column name="APPLICATION_ID" />
+      <column name="DATATYPE_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="COLUMNDB_insert">
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="ID" />
+      <column name="DESCRIPTION" value="Identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="CODE" />
+      <column name="DESCRIPTION" value="Code" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="DATA_LENGTH" valueNumeric="64" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DESCRIPTION" />
+      <column name="DESCRIPTION" value="Description" />
+      <column name="DATATYPE_ID" valueNumeric="3" />
+      <column name="DATA_LENGTH" valueNumeric="256" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="3" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="CREATED_AT" />
+      <column name="DESCRIPTION" value="Created at" />
+      <column name="DATATYPE_ID" valueNumeric="9" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="95" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="UPDATED_AT" />
+      <column name="DESCRIPTION" value="Modified at" />
+      <column name="DATATYPE_ID" valueNumeric="9" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="96" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="CREATED_BY" />
+      <column name="DESCRIPTION" value="Created by" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="DATA_LENGTH" valueNumeric="64" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="97" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="UPDATED_BY" />
+      <column name="DESCRIPTION" value="Modified by" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="DATA_LENGTH" valueNumeric="64" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" valueNumeric="98" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="ENABLED" />
+      <column name="DESCRIPTION" value="Active" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" valueNumeric="99" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="LANGUAGE_ID" />
+      <column name="DESCRIPTION" value="Target definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DATATYPE_ID" />
+      <column name="DESCRIPTION" value="Data definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="PREFIX" />
+      <column name="DESCRIPTION" value="Prefix" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="DATA_LENGTH" valueNumeric="8" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DATA_LENGTH" />
+      <column name="DESCRIPTION" value="Data length" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="DATA_LENGTH" valueNumeric="8" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="TYPE" />
+      <column name="DESCRIPTION" value="Data type code" />
+      <column name="DATATYPE_ID" valueNumeric="2" />
+      <column name="DATA_LENGTH" valueNumeric="64" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="TABLEDB_ID" />
+      <column name="DESCRIPTION" value="Table definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="APPLICATION_ID" />
+      <column name="DESCRIPTION" value="Application definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="JOURNAL" />
+      <column name="DESCRIPTION" value="Table Audit" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="COLUMNDB_ID" />
+      <column name="DESCRIPTION" value="Column definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DATA_PRECISION" />
+      <column name="DESCRIPTION" value="Decimal data length" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="DATA_LENGTH" valueNumeric="2" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="MANDATORY" />
+      <column name="DESCRIPTION" value="Mandatory" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="INCREMENTAL" />
+      <column name="DESCRIPTION" value="Incremental" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DEFAULT_VALUE" />
+      <column name="DESCRIPTION" value="Default value" />
+      <column name="DATATYPE_ID" valueNumeric="4" />
+      <column name="DATA_LENGTH" valueNumeric="256" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="VALID_VALUE" />
+      <column name="DESCRIPTION" value="Valid values separated by comma" />
+      <column name="DATATYPE_ID" valueNumeric="4" />
+      <column name="DATA_LENGTH" valueNumeric="256" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="POSITION" />
+      <column name="DESCRIPTION" value="Position" />
+      <column name="DATATYPE_ID" valueNumeric="5" />
+      <column name="DATA_LENGTH" valueNumeric="4" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="PRIMARY_KEY" />
+      <column name="DESCRIPTION" value="Primary key" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="UNIQUE_INDEX" />
+      <column name="DESCRIPTION" value="Unique index" />
+      <column name="DATATYPE_ID" valueNumeric="10" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="FK_TABLEDB_ID" />
+      <column name="DESCRIPTION" value="Foreign key table identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="FK_COLUMNDB_ID" />
+      <column name="DESCRIPTION" value="Foreign key column identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="FOREINGDB_ID" />
+      <column name="DESCRIPTION" value="Foreing key definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+    <insert tableName="COLUMNDB">
+      <column name="ID" valueSequenceNext="SQ_COLUMNDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="INDEXDB_ID" />
+      <column name="DESCRIPTION" value="Index definition identifier" />
+      <column name="DATATYPE_ID" valueNumeric="1" />
+      <column name="DATA_LENGTH" />
+      <column name="DATA_PRECISION" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+      <column name="POSITION" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

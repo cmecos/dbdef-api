@@ -1,0 +1,224 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="FOREINGDB_COLUMNDB">
+    <createTable tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_FOREINGDB_COLUMNDB" />
+      </column>
+      <column name="TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_FOREINGDB_COLUMNDB" />
+      </column>
+      <column name="COLUMNDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_FOREINGDB_COLUMNDB" />
+      </column>
+      <column name="POSITION" type="NUMBER(4, 0)">
+        <constraints nullable="false" />
+      </column>
+      <column name="FK_TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="FK_COLUMNDB_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_FOREINGDB_COLUMNDB_01">
+    <addForeignKeyConstraint baseColumnNames="FOREINGDB_ID" baseTableName="FOREINGDB_COLUMNDB"
+      constraintName="FK_FOREINGDB_COLUMNDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="FOREINGDB" validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_FOREINGDB_COLUMNDB_02">
+    <addForeignKeyConstraint baseColumnNames="TABLEDB_ID,COLUMNDB_ID" baseTableName="FOREINGDB_COLUMNDB" 
+      constraintName="FK_FOREINGDB_COLUMNDB_02" deferrable="false" initiallyDeferred="false" 
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="TABLEDB_ID,COLUMNDB_ID" 
+      referencedTableName="TABLEDB_COLUMNDB" validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_FOREINGDB_COLUMNDB_03">
+    <addForeignKeyConstraint baseColumnNames="FK_TABLEDB_ID,FK_COLUMNDB_ID" baseTableName="FOREINGDB_COLUMNDB" 
+      constraintName="FK_FOREINGDB_COLUMNDB_03" deferrable="false" initiallyDeferred="false" 
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="TABLEDB_ID,COLUMNDB_ID" 
+      referencedTableName="TABLEDB_COLUMNDB" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_FOREINGDB_COLUMNDB_01">
+    <createIndex indexName="UI_FOREINGDB_COLUMNDB_01" tableName="FOREINGDB_COLUMNDB" unique="true">
+      <column name="FOREINGDB_ID" />
+      <column name="POSITION" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_FOREINGDB_COLUMNDB_01">
+    <createIndex indexName="IN_FOREINGDB_COLUMNDB_01" tableName="FOREINGDB_COLUMNDB">
+      <column name="TABLEDB_ID" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_FOREINGDB_COLUMNDB_02">
+    <createIndex indexName="IN_FOREINGDB_COLUMNDB_02" tableName="FOREINGDB_COLUMNDB">
+      <column name="COLUMNDB_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="FOREINGDB_COLUMNDB_insert">
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="1" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="9" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="2" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="2" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="3" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="3" />
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="1" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="4" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="1" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="5" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="3" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="6" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="7" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="6" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="8" />
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="9" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="28" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="8" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="10" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="14" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="10" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="17" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="11" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="26" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="14" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="11" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="27" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="17" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="12" />
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="13" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="29" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="10" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="1" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="14" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="14" />
+    </insert>
+    <insert tableName="FOREINGDB_COLUMNDB">
+      <column name="FOREINGDB_ID" valueNumeric="14" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_COLUMNDB_ID" valueNumeric="17" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

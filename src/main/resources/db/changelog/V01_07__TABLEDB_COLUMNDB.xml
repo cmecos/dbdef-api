@@ -1,0 +1,1217 @@
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="TABLEDB_COLUMNDB">
+    <createTable tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TABLEDB_COLUMNDB" />
+      </column>
+      <column name="COLUMNDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TABLEDB_COLUMNDB" />
+      </column>
+      <column name="POSITION" type="NUMBER(4, 0)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="PRIMARY_KEY" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="MANDATORY" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="INCREMENTAL" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column name="DEFAULT_VALUE" type="VARCHAR(256)">
+        <constraints nullable="true" />
+      </column>
+      <column name="VALID_VALUE" type="VARCHAR(256)">
+        <constraints nullable="true" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_TABLEDB_COLUMNDB_01">
+    <addForeignKeyConstraint baseColumnNames="TABLEDB_ID" baseTableName="TABLEDB_COLUMNDB"
+      constraintName="FK_TABLEDB_COLUMNDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="TABLEDB" validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_TABLEDB_COLUMNDB_02">
+    <addForeignKeyConstraint baseColumnNames="COLUMNDB_ID" baseTableName="TABLEDB_COLUMNDB"
+      constraintName="FK_TABLEDB_COLUMNDB_02" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="COLUMNDB" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_TABLEDB_COLUMNDB_01">
+    <createIndex indexName="UI_TABLEDB_COLUMNDB_01" tableName="TABLEDB_COLUMNDB" unique="true">
+      <column name="TABLEDB_ID" />
+      <column name="POSITION" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_TABLEDB_COLUMNDB_01">
+    <createIndex indexName="IN_TABLEDB_COLUMNDB_01" tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_TABLEDB_COLUMNDB_02">
+    <createIndex indexName="IN_TABLEDB_COLUMNDB_02" tableName="TABLEDB_COLUMNDB">
+      <column name="COLUMNDB_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="TABLEDB_COLUMNDB_insert">
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="11" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="12" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="9" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="13" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="16" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="12" />
+      <column name="POSITION" valueNumeric="6" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="18" />
+      <column name="POSITION" valueNumeric="7" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="19" />
+      <column name="POSITION" valueNumeric="8" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="20" />
+      <column name="POSITION" valueNumeric="9" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="21" />
+      <column name="POSITION" valueNumeric="10" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="22" />
+      <column name="POSITION" valueNumeric="11" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="12" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="24" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="19" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="20" />
+      <column name="POSITION" valueNumeric="6" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="21" />
+      <column name="POSITION" valueNumeric="7" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="22" />
+      <column name="POSITION" valueNumeric="8" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="FALSE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="28" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="26" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="27" />
+      <column name="POSITION" valueNumeric="6" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="1" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="TRUE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="3" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="25" />
+      <column name="POSITION" valueNumeric="5" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="FALSE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="29" />
+      <column name="POSITION" valueNumeric="1" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="2" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="3" />
+      <column name="PRIMARY_KEY" valueBoolean="TRUE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="4" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="4" />
+      <column name="POSITION" valueNumeric="95" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="5" />
+      <column name="POSITION" valueNumeric="96" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="SYSDATE" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="6" />
+      <column name="POSITION" valueNumeric="97" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="7" />
+      <column name="POSITION" valueNumeric="98" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="USER" />
+      <column name="VALID_VALUE" />
+    </insert>
+    <insert tableName="TABLEDB_COLUMNDB">
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="8" />
+      <column name="POSITION" valueNumeric="99" />
+      <column name="PRIMARY_KEY" valueBoolean="FALSE" />
+      <column name="MANDATORY" valueBoolean="TRUE" />
+      <column name="INCREMENTAL" valueBoolean="FALSE" />
+      <column name="DEFAULT_VALUE" value="TRUE" />
+      <column name="VALID_VALUE" value="TRUE,FALSE" />
+    </insert>
+  </changeSet>
+
+</databaseChangeLog>

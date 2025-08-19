@@ -1,0 +1,166 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog 
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_FOREINGDB">
+    <createSequence sequenceName="SQ_FOREINGDB" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="FOREINGDB">
+    <createTable tableName="FOREINGDB">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_FOREINGDB" />
+      </column>
+      <column name="TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="FK_TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_FOREINGDB_01">
+    <addForeignKeyConstraint baseColumnNames="TABLEDB_ID" baseTableName="FOREINGDB"
+      constraintName="FK_FOREINGDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="TABLEDB" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_FOREINGDB_01">
+    <createIndex indexName="UI_FOREINGDB_01" tableName="FOREINGDB" unique="true">
+      <column name="TABLEDB_ID" />
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="FOREINGDB_insert">
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="FK_TABLEDB_ID" valueNumeric="2" />
+      <column name="CODE" value="FK_LANGUAGE_DATATYPE_01" />
+      <column name="DESCRIPTION" value="LANGUAGE_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="FK_TABLEDB_ID" valueNumeric="3" />
+      <column name="CODE" value="FK_LANGUAGE_DATATYPE_02" />
+      <column name="DESCRIPTION" value="DATATYPE_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="FK_TABLEDB_ID" valueNumeric="1" />
+      <column name="CODE" value="FK_TABLEDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="FK_TABLEDB_ID" valueNumeric="1" />
+      <column name="CODE" value="FK_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="FK_TABLEDB_ID" valueNumeric="3" />
+      <column name="CODE" value="FK_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="DATATYPE_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="CODE" value="FK_TABLEDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="FK_TABLEDB_ID" valueNumeric="6" />
+      <column name="CODE" value="FK_TABLEDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="COLUMNDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="CODE" value="FK_FOREINGDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="FK_TABLEDB_ID" valueNumeric="8" />
+      <column name="CODE" value="FK_FOREINGDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="FOREINGDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="FK_FOREINGDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="TABLEDB_ID,COLUMNDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="FK_FOREINGDB_COLUMNDB_03" />
+      <column name="DESCRIPTION" value="FK_TABLEDB_ID,FK_COLUMNDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="FK_TABLEDB_ID" valueNumeric="5" />
+      <column name="CODE" value="FK_INDEXDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="FK_TABLEDB_ID" valueNumeric="10" />
+      <column name="CODE" value="FK_INDEXDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="INDEXDB_ID" />
+    </insert>
+    <insert tableName="FOREINGDB">
+      <column name="ID" valueSequenceNext="SQ_FOREINGDB" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="FK_TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="FK_INDEXDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="TABLEDB_ID,COLUMNDB_ID" />
+    </insert>
+  </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,133 @@
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_TABLEDB">
+    <createSequence sequenceName="SQ_TABLEDB" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="TABLEDB">
+    <createTable tableName="TABLEDB">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TABLEDB" />
+      </column>
+      <column name="APPLICATION_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="JOURNAL" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_TABLEDB_01">
+    <addForeignKeyConstraint baseColumnNames="APPLICATION_ID" baseTableName="TABLEDB"
+      constraintName="FK_TABLEDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="APPLICATION"
+      validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_TABLEDB_01">
+    <createIndex indexName="UI_TABLEDB_01" tableName="TABLEDB" unique="true">
+      <column name="APPLICATION_ID" />
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="TABLEDB_insert">
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="APPLICATION" />
+      <column name="DESCRIPTION" value="Application definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="LANGUAGE" />
+      <column name="DESCRIPTION" value="Language definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="DATATYPE" />
+      <column name="DESCRIPTION" value="Data Type definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="LANGUAGE_DATATYPE" />
+      <column name="DESCRIPTION" value="Language definition by data Type" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="TABLEDB" />
+      <column name="DESCRIPTION" value="Table definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="COLUMNDB" />
+      <column name="DESCRIPTION" value="Column definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="TABLEDB_COLUMNDB" />
+      <column name="DESCRIPTION" value="Table definition by column" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="FOREINGDB" />
+      <column name="DESCRIPTION" value="Foreing key definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="FOREINGDB_COLUMNDB" />
+      <column name="DESCRIPTION" value="Foreing key definition by column" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="INDEXDB" />
+      <column name="DESCRIPTION" value="Index definition" />
+    </insert>
+    <insert tableName="TABLEDB">
+      <column name="ID" valueSequenceNext="SQ_TABLEDB" />
+      <column name="APPLICATION_ID" valueNumeric="1" />
+      <column name="CODE" value="INDEXDB_COLUMNDB" />
+      <column name="DESCRIPTION" value="Index definition by column" />
+    </insert>
+
+  </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,206 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog 
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_INDEXDB">
+    <createSequence sequenceName="SQ_INDEXDB" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="INDEXDB">
+    <createTable tableName="INDEXDB">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_INDEXDB" />
+      </column>
+      <column name="TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="FALSE" name="UNIQUE_INDEX" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_INDEXDB_01">
+    <addForeignKeyConstraint baseColumnNames="TABLEDB_ID" baseTableName="INDEXDB"
+      constraintName="FK_INDEXDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="TABLEDB" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_INDEXDB_01">
+    <createIndex indexName="UI_INDEXDB_01" tableName="INDEXDB" unique="true">
+      <column name="TABLEDB_ID" />
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_INDEXDB_01">
+    <createIndex indexName="IN_INDEXDB_01" tableName="INDEXDB">
+      <column name="TABLEDB_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="INDEXDB_insert">
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="CODE" value="UI_APPLICATION_01" />
+      <column name="DESCRIPTION" value="CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="CODE" value="UI_LANGUAGE_01" />
+      <column name="DESCRIPTION" value="CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="CODE" value="UI_DATATYPE_01" />
+      <column name="DESCRIPTION" value="CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="CODE" value="IN_LANGUAGE_DATATYPE_01" />
+      <column name="DESCRIPTION" value="LANGUAGE_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="CODE" value="IN_LANGUAGE_DATATYPE_02" />
+      <column name="DESCRIPTION" value="DATATYPE_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="CODE" value="UI_TABLEDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID,CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="CODE" value="UI_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID,CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="CODE" value="IN_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID,DATATYPE_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="UI_TABLEDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID,POSITION" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="IN_TABLEDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="CODE" value="IN_TABLEDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="COLUMNDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="CODE" value="UI_FOREINGDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID,CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="CODE" value="UI_FOREINGDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="FOREINGDB_ID,POSITION" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="CODE" value="IN_FOREINGDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="CODE" value="IN_FOREINGDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="COLUMNDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="CODE" value="UI_INDEXDB_01" />
+      <column name="DESCRIPTION" value="APPLICATION_ID,CODE" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="CODE" value="UI_INDEXDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="INDEXDB_ID,POSITION" />
+      <column name="UNIQUE_INDEX" valueBoolean="TRUE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="CODE" value="IN_INDEXDB_COLUMNDB_01" />
+      <column name="DESCRIPTION" value="TABLEDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+    <insert tableName="INDEXDB">
+      <column name="ID" valueSequenceNext="SQ_INDEXDB" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="CODE" value="IN_INDEXDB_COLUMNDB_02" />
+      <column name="DESCRIPTION" value="COLUMNDB_ID" />
+      <column name="UNIQUE_INDEX" valueBoolean="FALSE" />
+    </insert>
+  </changeSet>
+
+</databaseChangeLog>

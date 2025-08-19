@@ -1,0 +1,239 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="INDEXDB_COLUMNDB">
+    <createTable tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_INDEXDB_COLUMNDB" />
+      </column>
+      <column name="TABLEDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_INDEXDB_COLUMNDB" />
+      </column>
+      <column name="COLUMNDB_ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_INDEXDB_COLUMNDB" />
+      </column>
+      <column name="POSITION" type="NUMBER(4, 0)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="FK_INDEXDB_COLUMNDB_01">
+    <addForeignKeyConstraint baseColumnNames="INDEXDB_ID" baseTableName="INDEXDB_COLUMNDB"
+      constraintName="FK_INDEXDB_COLUMNDB_01" deferrable="false" initiallyDeferred="false"
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="ID"
+      referencedTableName="INDEXDB" validate="true" />
+  </changeSet>
+  <changeSet author="CMS" id="FK_INDEXDB_COLUMNDB_02">
+    <addForeignKeyConstraint baseColumnNames="TABLEDB_ID,COLUMNDB_ID" baseTableName="INDEXDB_COLUMNDB" 
+      constraintName="FK_INDEXDB_COLUMNDB_02" deferrable="false" initiallyDeferred="false" 
+      onDelete="RESTRICT" onUpdate="RESTRICT" referencedColumnNames="TABLEDB_ID,COLUMNDB_ID" 
+      referencedTableName="TABLEDB_COLUMNDB" validate="true" />
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_INDEXDB_COLUMNDB_01">
+    <createIndex indexName="UI_INDEXDB_COLUMNDB_01" tableName="INDEXDB_COLUMNDB" unique="true">
+      <column name="INDEXDB_ID" />
+      <column name="POSITION" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_INDEXDB_COLUMNDB_01">
+    <createIndex indexName="IN_INDEXDB_COLUMNDB_01" tableName="INDEXDB_COLUMNDB">
+      <column name="TABLEDB_ID" />
+    </createIndex>
+  </changeSet>
+  <changeSet author="CMS" id="IN_INDEXDB_COLUMNDB_02">
+    <createIndex indexName="IN_INDEXDB_COLUMNDB_02" tableName="INDEXDB_COLUMNDB">
+      <column name="COLUMNDB_ID" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="INDEXDB_COLUMNDB_insert">
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="1" />
+      <column name="TABLEDB_ID" valueNumeric="1" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="2" />
+      <column name="TABLEDB_ID" valueNumeric="2" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="3" />
+      <column name="TABLEDB_ID" valueNumeric="3" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="4" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="9" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="5" />
+      <column name="TABLEDB_ID" valueNumeric="4" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="6" />
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="6" />
+      <column name="TABLEDB_ID" valueNumeric="5" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="7" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="7" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="8" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="15" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="8" />
+      <column name="TABLEDB_ID" valueNumeric="6" />
+      <column name="COLUMNDB_ID" valueNumeric="10" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="9" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="9" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="10" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="11" />
+      <column name="TABLEDB_ID" valueNumeric="7" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="12" />
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="12" />
+      <column name="TABLEDB_ID" valueNumeric="8" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="13" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="28" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="13" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="14" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="15" />
+      <column name="TABLEDB_ID" valueNumeric="9" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="16" />
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="16" />
+      <column name="TABLEDB_ID" valueNumeric="10" />
+      <column name="COLUMNDB_ID" valueNumeric="2" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="17" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="29" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="17" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="23" />
+      <column name="POSITION" valueNumeric="2" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="18" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="14" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+    <insert tableName="INDEXDB_COLUMNDB">
+      <column name="INDEXDB_ID" valueNumeric="19" />
+      <column name="TABLEDB_ID" valueNumeric="11" />
+      <column name="COLUMNDB_ID" valueNumeric="17" />
+      <column name="POSITION" valueNumeric="1" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

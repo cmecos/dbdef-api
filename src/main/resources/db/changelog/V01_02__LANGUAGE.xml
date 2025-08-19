@@ -1,0 +1,68 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_LANGUAGE">
+    <createSequence sequenceName="SQ_LANGUAGE" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="LANGUAGE">
+    <createTable tableName="LANGUAGE">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_LANGUAGE" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_LANGUAGE_01">
+    <createIndex indexName="UI_LANGUAGE_01" tableName="LANGUAGE" unique="true"> 
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="LANGUAGE_insert">
+    <insert tableName="LANGUAGE">
+      <column name="ID" valueSequenceNext="SQ_LANGUAGE" />
+      <column name="CODE" value="JAVA" />
+      <column name="DESCRIPTION" value="Java" />
+    </insert>
+    <insert tableName="LANGUAGE">
+      <column name="ID" valueSequenceNext="SQ_LANGUAGE" />
+      <column name="CODE" value="SQL" />
+      <column name="DESCRIPTION" value="Sql" />
+    </insert>
+    <insert tableName="LANGUAGE">
+      <column name="ID" valueSequenceNext="SQ_LANGUAGE" />
+      <column name="CODE" value="LIQUIBASE" />
+      <column name="DESCRIPTION" value="Liquibase" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

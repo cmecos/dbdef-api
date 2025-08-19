@@ -1,0 +1,29 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog 
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <property name="now" value="sysdate" dbms="oracle" />
+  <property name="now" value="current_timestamp" dbms="postgresql" />
+  <property name="user" value="user" dbms="oracle" />
+  <property name="user" value="current_user" dbms="postgresql" />
+
+  <include file="classpath:db/changelog/V01_01__APPLICATION.xml" />
+  <include file="classpath:db/changelog/V01_02__LANGUAGE.xml" />
+  <include file="classpath:db/changelog/V01_03__DATATYPE.xml" />
+  <include file="classpath:db/changelog/V01_04__LANGUAGE_DATATYPE.xml" />
+  <include file="classpath:db/changelog/V01_05__TABLEDB.xml" />
+  <include file="classpath:db/changelog/V01_06__COLUMNDB.xml" />
+  <include file="classpath:db/changelog/V01_07__TABLEDB_COLUMNDB.xml" />
+  <include file="classpath:db/changelog/V01_08__FOREINGDB.xml" />
+  <include file="classpath:db/changelog/V01_09__FOREINGDB_COLUMNDB.xml" />
+  <include file="classpath:db/changelog/V01_10__INDEXDB.xml" />
+  <include file="classpath:db/changelog/V01_11__INDEXDB_COLUMNDB.xml" />
+
+</databaseChangeLog>

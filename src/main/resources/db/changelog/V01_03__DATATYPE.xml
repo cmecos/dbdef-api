@@ -1,0 +1,125 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                      http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd
+                      http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet author="CMS" id="SQ_DATATYPE">
+    <createSequence sequenceName="SQ_DATATYPE" minValue="1" maxValue="999999999999999999" startValue="1" cacheSize="0" />
+  </changeSet>
+
+  <changeSet author="CMS" id="DATATYPE">
+    <createTable tableName="DATATYPE">
+      <column name="ID" type="NUMBER">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DATATYPE" />
+      </column>
+      <column name="CODE" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column name="DESCRIPTION" type="VARCHAR(256)">
+        <constraints nullable="false" />
+      </column>
+      <column name="PREFIX" type="VARCHAR(8)" />
+      <column name="DATA_LENGTH" type="NUMBER(8, 0)" />
+      <column defaultValueComputed="${now}" name="CREATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${now}" name="UPDATED_AT" type="DATETIME">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="CREATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="${user}" name="UPDATED_BY" type="VARCHAR(64)">
+        <constraints nullable="false" />
+      </column>
+      <column defaultValueComputed="TRUE" name="ENABLED" type="BOOLEAN">
+        <constraints nullable="false" />
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="CMS" id="UI_DATATYPE_01">
+    <createIndex indexName="UI_DATATYPE_01" tableName="DATATYPE" unique="true">
+      <column name="CODE" />
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="CMS" id="DATATYPE_insert">
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="IDENTIFIER" />
+      <column name="DESCRIPTION" value="Identifier" />
+      <column name="PREFIX" value="ID" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="CODE" />
+      <column name="DESCRIPTION" value="Alphanumeric code" />
+      <column name="PREFIX" value="CD" />
+      <column name="DATA_LENGTH" valueNumeric="64" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="DESCRIPTION" />
+      <column name="DESCRIPTION" value="Description text" />
+      <column name="PREFIX" value="DS" />
+      <column name="DATA_LENGTH" valueNumeric="256" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="TEXT" />
+      <column name="DESCRIPTION" value="Text" />
+      <column name="PREFIX" value="TX" />
+      <column name="DATA_LENGTH" valueNumeric="256" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="INTEGER" />
+      <column name="DESCRIPTION" value="Integer" />
+      <column name="PREFIX" value="IN" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="DECIMAL" />
+      <column name="DESCRIPTION" value="Decimal" />
+      <column name="PREFIX" value="DE" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="DATETIME" />
+      <column name="DESCRIPTION" value="DATETIME" />
+      <column name="PREFIX" value="DA" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="TIME" />
+      <column name="DESCRIPTION" value="Time" />
+      <column name="PREFIX" value="TI" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="DATE_TIME" />
+      <column name="DESCRIPTION" value="Date/Time" />
+      <column name="PREFIX" value="DT" />
+      <column name="DATA_LENGTH" />
+    </insert>
+    <insert tableName="DATATYPE">
+      <column name="ID" valueSequenceNext="SQ_DATATYPE" />
+      <column name="CODE" value="BOOLEAN" />
+      <column name="DESCRIPTION" value="True/False" />
+      <column name="PREFIX" value="TF" />
+      <column name="DATA_LENGTH" />
+    </insert>
+  </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,16 @@
+CREATE USER kc_admin WITH PASSWORD '123456' CREATEDB;
+CREATE DATABASE kc_db WITH 
+  OWNER = kc_admin
+  ENCODING = 'UTF8'
+  LC_COLLATE = 'en_US.utf8'
+  LC_CTYPE = 'en_US.utf8'
+  TABLESPACE = pg_default
+  CONNECTION LIMIT = -1;
+CREATE USER dbdef_admin WITH PASSWORD '123456' CREATEDB;
+CREATE DATABASE dbdef_db WITH 
+  OWNER = dbdef_admin
+  ENCODING = 'UTF8'
+  LC_COLLATE = 'en_US.utf8'
+  LC_CTYPE = 'en_US.utf8'
+  TABLESPACE = pg_default
+  CONNECTION LIMIT = -1;

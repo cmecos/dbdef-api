@@ -1,0 +1,58 @@
+services: 
+  db:
+    image: postgres:17.5
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker-postgres-init.sql:/docker-entrypoint-initdb.d/docker-postgres-init.sql
+    ports: 
+      - '${DB_PORT}:${DB_PORT}'
+    networks:
+      - backend
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3
+    restart: always
+    env_file: .env
+    environment:
+      KC_DB_URL: jdbc:postgresql://db:${DB_PORT}/${KC_DB_NAME}
+    command:
+      - start-dev
+    depends_on:
+      - db
+    ports:
+      - '${KC_HTTP_PORT}:${KC_HTTP_PORT}'
+    networks:
+      - backend
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dbdef-api:latest
+    depends_on:
+      - keycloak
+    env_file:
+      - .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:${DB_PORT}/${DBDEF_DB_NAME}
+    volumes:
+      - ./src/main/resources/application.properties:/src/main/resources/application.properties
+      - ./src/main/resources/application-dev.properties:/src/main/resources/application-dev.properties
+      - ./src/main/resources/application-test.properties:/src/main/resources/application-test.properties
+      - ./src/main/resources/application-uat.properties:/src/main/resources/application-uat.properties
+      - ./src/main/resources/application-prod.properties:/src/main/resources/application-prod.properties
+    ports:
+      - '${DBDEF_PORT}:${DBDEF_PORT}'
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+volumes: 
+  postgres_data:
+    driver: local

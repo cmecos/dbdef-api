@@ -1,0 +1,72 @@
+{"properties": [
+  {
+    "name": "environment.name",
+    "type": "java.lang.String",
+    "description": "environment name"
+  },
+  {
+    "name": "app.name",
+    "type": "java.lang.String",
+    "description": "Application name"
+  },
+  {
+    "name": "app.language",
+    "type": "java.lang.String",
+    "description": "Application language"
+  },
+  {
+    "name": "app.country",
+    "type": "java.lang.String",
+    "description": "Application country"
+  },
+  {
+    "name": "app.i18n-file",
+    "type": "java.lang.String",
+    "description": "Application i18nFile"
+  },
+  {
+    "name": "app.charset-name",
+    "type": "java.lang.String",
+    "description": "Application charset-name"
+  },
+  {
+    "name": "app.char-sep",
+    "type": "java.lang.String",
+    "description": "Application char-sep"
+  },
+  {
+    "name": "app.date-format",
+    "type": "java.lang.String",
+    "description": "Application date-format"
+  },
+  {
+    "name": "app.time-format",
+    "type": "java.lang.String",
+    "description": "Application time-format"
+  },
+  {
+    "name": "app.datetime-format",
+    "type": "java.lang.String",
+    "description": "Application datetime-format"
+  },
+  {
+    "name": "app.log-dir",
+    "type": "java.lang.String",
+    "description": "Application log-dir"
+  },
+  {
+    "name": "dbdef.url",
+    "type": "java.lang.String",
+    "description": "Server url'"
+  },
+  {
+    "name": "keycloak.url",
+    "type": "java.lang.String",
+    "description": "keycloak url"
+  },
+  {
+    "name": "keycloak.openid-connect-url",
+    "type": "java.lang.String",
+    "description": "openid connect url"
+  }
+]}
